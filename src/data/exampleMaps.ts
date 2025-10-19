@@ -1,0 +1,212 @@
+import type { MapData, Wall, Router, Furniture } from '../types';
+
+export const classroomMap: MapData = {
+  name: 'Classroom Example',
+  description: 'A typical classroom layout with desks and a WiFi router',
+  width: 1000,
+  height: 800,
+  objects: [
+    // Walls
+    {
+      id: 'wall-1',
+      type: 'wall',
+      start: { x: 50, y: 50 },
+      end: { x: 950, y: 50 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-2',
+      type: 'wall',
+      start: { x: 950, y: 50 },
+      end: { x: 950, y: 750 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-3',
+      type: 'wall',
+      start: { x: 950, y: 750 },
+      end: { x: 50, y: 750 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-4',
+      type: 'wall',
+      start: { x: 50, y: 750 },
+      end: { x: 50, y: 50 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    // Router
+    {
+      id: 'router-1',
+      type: 'router',
+      position: { x: 500, y: 100 },
+      power: 23,
+      frequency: 2.4,
+      name: 'Classroom WiFi',
+    } as Router,
+    // Desks
+    {
+      id: 'desk-1',
+      type: 'desk',
+      position: { x: 200, y: 300 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-2',
+      type: 'desk',
+      position: { x: 400, y: 300 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-3',
+      type: 'desk',
+      position: { x: 600, y: 300 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-4',
+      type: 'desk',
+      position: { x: 800, y: 300 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-5',
+      type: 'desk',
+      position: { x: 200, y: 500 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-6',
+      type: 'desk',
+      position: { x: 400, y: 500 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-7',
+      type: 'desk',
+      position: { x: 600, y: 500 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'desk-8',
+      type: 'desk',
+      position: { x: 800, y: 500 },
+      width: 80,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+  ],
+};
+
+export const officeMap: MapData = {
+  name: 'Office Example',
+  description: 'An office layout with multiple rooms and routers',
+  width: 1200,
+  height: 900,
+  objects: [
+    // Outer walls
+    {
+      id: 'wall-1',
+      type: 'wall',
+      start: { x: 50, y: 50 },
+      end: { x: 1150, y: 50 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-2',
+      type: 'wall',
+      start: { x: 1150, y: 50 },
+      end: { x: 1150, y: 850 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-3',
+      type: 'wall',
+      start: { x: 1150, y: 850 },
+      end: { x: 50, y: 850 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-4',
+      type: 'wall',
+      start: { x: 50, y: 850 },
+      end: { x: 50, y: 50 },
+      material: 'concrete',
+      thickness: 5,
+    } as Wall,
+    // Internal walls
+    {
+      id: 'wall-5',
+      type: 'wall',
+      start: { x: 600, y: 50 },
+      end: { x: 600, y: 850 },
+      material: 'wood',
+      thickness: 5,
+    } as Wall,
+    {
+      id: 'wall-6',
+      type: 'wall',
+      start: { x: 50, y: 450 },
+      end: { x: 600, y: 450 },
+      material: 'wood',
+      thickness: 5,
+    } as Wall,
+    // Routers
+    {
+      id: 'router-1',
+      type: 'router',
+      position: { x: 300, y: 250 },
+      power: 23,
+      frequency: 5,
+      name: 'Office Router 1',
+    } as Router,
+    {
+      id: 'router-2',
+      type: 'router',
+      position: { x: 900, y: 450 },
+      power: 23,
+      frequency: 2.4,
+      name: 'Office Router 2',
+    } as Router,
+    // Furniture
+    {
+      id: 'locker-1',
+      type: 'locker',
+      position: { x: 100, y: 100 },
+      width: 40,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+    {
+      id: 'locker-2',
+      type: 'locker',
+      position: { x: 500, y: 100 },
+      width: 40,
+      height: 60,
+      rotation: 0,
+    } as Furniture,
+  ],
+};
+
+export const exampleMaps = [classroomMap, officeMap];
