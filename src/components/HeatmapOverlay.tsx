@@ -25,7 +25,8 @@ export const HeatmapOverlay: React.FC = () => {
     signalRangeFilter,
     setClickedLocation,
     scale,
-    offset
+    offset,
+    gameMode
   } = useMapStore();
 
   const routers = getRouters();
@@ -46,6 +47,13 @@ export const HeatmapOverlay: React.FC = () => {
 
   // Generate heatmap when routers or objects change
   useEffect(() => {
+    // Don't generate heatmap in create mode
+    if (gameMode === 'create') {
+      setHeatmapData(null);
+      setIsCalculating(false);
+      return;
+    }
+
     if (routers.length === 0) {
       setHeatmapData(null);
       setIsCalculating(false);
@@ -79,7 +87,7 @@ export const HeatmapOverlay: React.FC = () => {
     }, 100);
 
     return () => clearTimeout(timer);
-  }, [heatmapData, routers.length, objects.length, mapData.width, mapData.height]);
+  }, [heatmapData, routers.length, objects.length, mapData.width, mapData.height, gameMode]);
 
   // Clear heatmap when no routers
   useEffect(() => {
@@ -145,8 +153,9 @@ export const HeatmapOverlay: React.FC = () => {
     });
 
     // If no heatmap data or heatmap is off, just return
-    if (!heatmapData || !showHeatmap) {
-      console.log('⚠️ Not drawing heatmap:', !heatmapData ? 'No data' : 'Heatmap off');
+    // Also don't show heatmap in create mode
+    if (!heatmapData || !showHeatmap || gameMode === 'create') {
+      console.log('⚠️ Not drawing heatmap:', !heatmapData ? 'No data' : gameMode === 'create' ? 'Create mode' : 'Heatmap off');
       return;
     }
 
@@ -251,7 +260,7 @@ export const HeatmapOverlay: React.FC = () => {
       drawSignalInfo(ctx, clickedPoint, signalInfo);
       ctx.restore();
     }
-  }, [heatmapData, showHeatmap, showContours, clickedPoint, signalInfo, showLocationMarkers, heatmapOpacity, signalLocations, signalRangeFilter, scale, offset, objects, heatmapOffset]);
+  }, [heatmapData, showHeatmap, showContours, clickedPoint, signalInfo, showLocationMarkers, heatmapOpacity, signalLocations, signalRangeFilter, scale, offset, objects, heatmapOffset, gameMode]);
 
   useEffect(() => {
     drawHeatmap();
